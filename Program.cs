@@ -1,0 +1,87 @@
+﻿//*****************************************************************************
+//** 3640. Trionic Array II                                         leetcode **
+//*****************************************************************************
+//** Three slopes in code, the numbers climb and fall,                       **
+//** A valley carved where careful sums now call,                            **
+//** Through peaks and dips the max is deftly found,                         **
+//** A trionic path where answers echo sound.                                **
+//*****************************************************************************
+
+long long maxSumTrionic(int* nums, int numsSize) {
+    int n = numsSize;
+    int i = 0;
+    long long ans = LLONG_MIN;
+
+    while(i < n)
+    {
+        int l = i;
+        i += 1;
+
+        while(i < n && nums[i - 1] < nums[i])
+        {
+            i += 1;
+        }
+
+        if(i == l + 1)
+        {
+            continue;
+        }
+
+        int p = i - 1;
+        long long s = (long long)nums[p - 1] + (long long)nums[p];
+
+        while(i < n && nums[i - 1] > nums[i])
+        {
+            s += nums[i];
+            i += 1;
+        }
+
+        if(i == p + 1 || i == n || nums[i - 1] == nums[i])
+        {
+            continue;
+        }
+
+        int q = i - 1;
+
+        s += nums[i];
+        i += 1;
+
+        long long mx = 0;
+        long long t = 0;
+
+        while(i < n && nums[i - 1] < nums[i])
+        {
+            t += nums[i];
+            i += 1;
+            if(t > mx)
+            {
+                mx = t;
+            }
+        }
+
+        s += mx;
+
+        mx = 0;
+        t = 0;
+
+        for(int j = p - 2; j >= l; j--)
+        {
+            t += nums[j];
+            if(t > mx)
+            {
+                mx = t;
+            }
+        }
+
+        s += mx;
+
+        if(s > ans)
+        {
+            ans = s;
+        }
+
+        i = q;
+    }
+
+    return ans;
+}
